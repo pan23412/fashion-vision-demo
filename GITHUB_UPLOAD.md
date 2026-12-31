@@ -13,10 +13,10 @@
    - 根目录能看到 `README.md`、`requirements.txt`、`app.py`、`run_inference.py`、`LICENSE`。
    - `.gitignore` 与 `.streamlit/config.toml` 已上传。
    - `fashion_vision/`、`examples/`、`results/`、`tests/`、`docs/` 均存在。
-   - README 中的 `comparison.png` 和 `streamlit_results.png` 能正常显示。
+   - README 中的 `comparison.png`、`clothing_comparison.png` 和网页截图能正常显示。
 7. 仓库首页的真实地址通常为 `https://github.com/你的用户名/fashion-vision-demo`，确认能公开访问后，再把该地址填入课程论文和答辩材料。
 
-> GitHub 网页上传有单次文件数量和单文件大小限制。本仓库不包含虚拟环境或约 695 MB 的模型权重；权重会在首次运行时自动下载。
+> GitHub 网页上传有单次文件数量和单文件大小限制。本仓库不包含虚拟环境或模型权重；服装分支约 110 MB，多物品三个模型约 695 MB，全部分支约 805 MB，均在首次运行时下载。
 
 ## 方式二：使用 Git 命令行
 
@@ -41,12 +41,13 @@ pytest
 python run_inference.py --input examples --output results --device cpu
 ```
 
-- [ ] `pytest` 显示 10 项通过。
+- [ ] `pytest` 显示 17 项通过。
 - [ ] 三张示例及真实输出均保留。
 - [ ] README 运行步骤可执行，结果图片可显示。
 - [ ] 未上传 `.venv/`、`__pycache__/`、`.pytest_cache/`、模型权重或私人文件。
 - [ ] 示例仍明确标注为 AI 生成测试图。
-- [ ] 文中区分DeepLabV3人物基线与SAM逐物品通用掩码，没有把任一结果写成上衣、裤子等精细服装解析。
-- [ ] 没有把SAM预测IoU写成人工真值上的实测精度。
+- [ ] 文中区分 SAM 逐物品通用掩码与 SegFormer 服装专用语义掩码，没有混用两者类别口径。
+- [ ] 服装连通区域和掩码外接框没有被写成严格实例或检测器框。
+- [ ] 没有把 SAM 预测 IoU 或服装平均类别概率写成人工真值上的实测精度。
 - [ ] 仓库为 Public，并在无登录状态下验证链接可访问。
 - [ ] 作者、学号、班级、团队分工和真实仓库 URL 已按实际补齐。

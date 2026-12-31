@@ -43,6 +43,10 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+st.page_link(
+    "pages/1_Clothes.py",
+    label="👕 打开服装专用分割：上衣、裤子、裙子、鞋帽与包",
+)
 
 with st.sidebar:
     st.header("推理设置")
