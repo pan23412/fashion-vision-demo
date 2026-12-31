@@ -1,0 +1,106 @@
+{
+  "image": {
+    "width": 768,
+    "height": 1024
+  },
+  "model": {
+    "id": "mattmdjaga/segformer_b2_clothes",
+    "card": "https://huggingface.co/mattmdjaga/segformer_b2_clothes",
+    "task": "fashion-specific semantic segmentation"
+  },
+  "device": "CPU",
+  "selected_class_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    16,
+    17
+  ],
+  "min_region_ratio": 0.0002,
+  "mask_opacity": 0.55,
+  "regions": [
+    {
+      "region_id": 1,
+      "class_id": 4,
+      "label": "Upper-clothes",
+      "label_zh": "上衣",
+      "box": [
+        188,
+        224,
+        521,
+        573
+      ],
+      "box_source": "bounding box of this semantic-mask connected component",
+      "mask_pixels": 85270,
+      "mask_pixel_ratio": 0.108426,
+      "mean_class_probability": 0.983525,
+      "region_source": "SegFormer semantic mask · 8-connected component"
+    },
+    {
+      "region_id": 2,
+      "class_id": 6,
+      "label": "Pants",
+      "label_zh": "裤子",
+      "box": [
+        302,
+        556,
+        492,
+        926
+      ],
+      "box_source": "bounding box of this semantic-mask connected component",
+      "mask_pixels": 54990,
+      "mask_pixel_ratio": 0.069923,
+      "mean_class_probability": 0.979213,
+      "region_source": "SegFormer semantic mask · 8-connected component"
+    },
+    {
+      "region_id": 3,
+      "class_id": 9,
+      "label": "Left-shoe",
+      "label_zh": "左鞋",
+      "box": [
+        407,
+        909,
+        532,
+        962
+      ],
+      "box_source": "bounding box of this semantic-mask connected component",
+      "mask_pixels": 4015,
+      "mask_pixel_ratio": 0.005105,
+      "mean_class_probability": 0.867167,
+      "region_source": "SegFormer semantic mask · 8-connected component"
+    },
+    {
+      "region_id": 4,
+      "class_id": 10,
+      "label": "Right-shoe",
+      "label_zh": "右鞋",
+      "box": [
+        331,
+        915,
+        395,
+        976
+      ],
+      "box_source": "bounding box of this semantic-mask connected component",
+      "mask_pixels": 3046,
+      "mask_pixel_ratio": 0.003873,
+      "mean_class_probability": 0.904266,
+      "region_source": "SegFormer semantic mask · 8-connected component"
+    }
+  ],
+  "region_count": 4,
+  "class_count": 4,
+  "clothing_union_pixel_ratio": 0.187328,
+  "timing_seconds": {
+    "model": 0.5996,
+    "total": 0.7639
+  },
+  "score_definition": "mean_class_probability is the model's mean softmax probability over a predicted region, not a detector confidence or human-annotation accuracy.",
+  "scope_note": "SegFormer produces fashion-specific semantic masks. Connected components provide practical region masks, not guaranteed instance identities: touching same-class garments may merge and disconnected parts may split. Boxes are derived from masks, not from an object detector. No project mIoU is claimed."
+}

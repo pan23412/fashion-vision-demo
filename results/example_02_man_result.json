@@ -1,0 +1,87 @@
+{
+  "image": {
+    "width": 768,
+    "height": 1024
+  },
+  "models": {
+    "detection": "torchvision Faster R-CNN ResNet-50 FPN · COCO_V1",
+    "semantic_baseline": "torchvision DeepLabV3 ResNet-50 · COCO_WITH_VOC_LABELS_V1",
+    "instance_segmentation": "Meta Segment Anything Model (SAM) ViT-B · detection-box prompts"
+  },
+  "segmentation_mode": "sam_box_prompted_multi_object",
+  "device": "CPU",
+  "score_threshold": 0.5,
+  "mask_threshold": 0.5,
+  "mask_opacity": 0.45,
+  "class_aware_nms_threshold": 0.45,
+  "detections": [
+    {
+      "label": "person",
+      "label_zh": "人物",
+      "score": 0.9995,
+      "box": [
+        196.23,
+        116.17,
+        532.64,
+        986.68
+      ],
+      "instance_id": 1
+    },
+    {
+      "label": "backpack",
+      "label_zh": "背包",
+      "score": 0.9434,
+      "box": [
+        182.48,
+        318.67,
+        289.86,
+        563.2
+      ],
+      "instance_id": 2
+    }
+  ],
+  "objects": [
+    {
+      "instance_id": 1,
+      "label": "person",
+      "label_zh": "人物",
+      "detection_score": 0.9995,
+      "sam_predicted_iou": 0.9996,
+      "box": [
+        196.23,
+        116.17,
+        532.64,
+        986.68
+      ],
+      "mask_pixels": 163238,
+      "mask_pixel_ratio": 0.207568,
+      "mask_source": "SAM ViT-B · best of 3 box-prompted masks · enclosed-hole filling"
+    },
+    {
+      "instance_id": 2,
+      "label": "backpack",
+      "label_zh": "背包",
+      "detection_score": 0.9434,
+      "sam_predicted_iou": 0.9756,
+      "box": [
+        182.48,
+        318.67,
+        289.86,
+        563.2
+      ],
+      "mask_pixels": 14614,
+      "mask_pixel_ratio": 0.018583,
+      "mask_source": "SAM ViT-B · best of 3 box-prompted masks · enclosed-hole filling"
+    }
+  ],
+  "object_union_pixel_ratio": 0.20868,
+  "person_pixel_ratio": 0.196829,
+  "timing_seconds": {
+    "detection": 1.1028,
+    "deeplabv3": 0.8391,
+    "sam": 6.0966,
+    "total": 8.1504
+  },
+  "mask_score_definition": "sam_predicted_iou is SAM's own mask-quality prediction clipped to [0, 1] for display, not an accuracy measured against human annotations.",
+  "scope_note": "SAM supplies generic per-object masks prompted by detector boxes; object names come from Faster R-CNN. These masks are not fashion-specific semantic parsing and require human ground truth for accuracy evaluation."
+}
